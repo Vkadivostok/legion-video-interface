@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Legion Animation</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #0f1114;
+      color: #f4f1ea;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .legion-hero {
+      position: relative;
+      min-height: 100vh;
+      overflow: hidden;
+      display: grid;
+      align-items: end;
+      padding: clamp(24px, 6vw, 72px);
+      isolation: isolate;
+    }
+
+    .legion-hero__video {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .legion-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(90deg, rgba(8, 10, 12, 0.72), rgba(8, 10, 12, 0.18) 58%),
+        linear-gradient(0deg, rgba(8, 10, 12, 0.72), rgba(8, 10, 12, 0.02) 52%);
+      pointer-events: none;
+    }
+
+    .legion-hero__content {
+      width: min(720px, 100%);
+      padding-bottom: clamp(20px, 6vh, 64px);
+    }
+
+    .legion-hero__title {
+      margin: 0 0 16px;
+      font-size: clamp(42px, 8vw, 104px);
+      line-height: 0.95;
+      font-weight: 800;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    .legion-hero__text {
+      margin: 0;
+      max-width: 560px;
+      color: rgba(244, 241, 234, 0.86);
+      font-size: clamp(17px, 2vw, 24px);
+      line-height: 1.35;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .legion-hero__video {
+        display: none;
+      }
+
+      .legion-hero {
+        background: #0f1114 url("legion-animation-poster.jpg") center / cover no-repeat;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="legion-hero" aria-label="Legion">
+    <video class="legion-hero__video" autoplay muted loop playsinline preload="auto" poster="legion-animation-poster.jpg">
+      <source src="legion-animation.webm" type="video/webm">
+      <source src="legion-animation.mp4" type="video/mp4">
+    </video>
+
+    <div class="legion-hero__content">
+      <h1 class="legion-hero__title">Легион</h1>
+      <p class="legion-hero__text">Фоновая анимация готова для первого экрана сайта.</p>
+    </div>
+  </section>
+</body>
+</html>
